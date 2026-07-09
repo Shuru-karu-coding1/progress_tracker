@@ -1,0 +1,6 @@
+{
+  "name": "Daily Progress Tracker",
+  "description": "A modern daily progress tracking web app featuring a vibrant color palette, minimalist typography, and a customized interactive branding suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
