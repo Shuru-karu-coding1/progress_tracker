@@ -1,56 +1,64 @@
-export type GoalCategory = 'Health & Fitness' | 'Learning & Reading' | 'Career & Skills' | 'Finance' | 'Personal Development' | 'Other';
+// ─── Core Task Model ─────────────────────────────────────────────────────────
 
-export type GoalStatus = 'active' | 'completed' | 'archived';
-
-export interface ProgressLog {
+export interface Task {
   id: string;
-  goalId: string;
-  changeAmount: number; // positive for addition, negative for subtraction
-  newValue: number;
-  note?: string;
-  timestamp: string; // ISO date string
-}
-
-export interface Goal {
-  id: string;
-  title: string;
-  description: string;
-  targetValue: number;
-  currentValue: number;
-  unit: string; // e.g. "pages", "kg", "tasks", "hours", "$"
-  category: GoalCategory;
-  deadline?: string; // ISO date format YYYY-MM-DD
-  status: GoalStatus;
-  createdAt: string;
-  updatedAt: string;
-  color?: string; // hex color for custom card accent
-}
-
-export interface TimeBlock {
-  id: string;
-  goalId?: string;
-  title: string;
-  startTime: string; // e.g. "07:00" or "13:00"
-  durationMinutes: number; // e.g. 30, 150
+  text: string;
+  category: TaskCategory;
+  difficulty: TaskDifficulty;
   completed: boolean;
-  colorTheme: 'green' | 'red' | 'purple' | 'indigo' | 'amber';
+  streak: number;
+  /** ISO date string (YYYY-MM-DD) of the last day this task was completed. */
+  completedDate?: string;
+  /** ISO timestamp of when the task was created. */
+  createdAt?: string;
+  /** Whether the task has been archived. */
+  archived?: boolean;
 }
 
-export type CategoryFilter = 'All' | GoalCategory;
-export type StatusFilter = 'all' | GoalStatus;
-export type SortOption = 'recently_updated' | 'progress_desc' | 'progress_asc' | 'deadline' | 'title';
+// ─── Enumerations ─────────────────────────────────────────────────────────────
 
-export interface GoalStats {
-  totalGoals: number;
-  activeGoals: number;
-  completedGoals: number;
-  archivedGoals: number;
-  overallProgressPercent: number;
-  totalLogsToday: number;
-}
+export type TaskCategory = 'mind' | 'body' | 'craft' | 'routine';
 
-export interface UserProfile {
+export type TaskDifficulty = 'easy' | 'medium' | 'hard';
+
+export type CategoryFilterValue = 'all' | TaskCategory;
+
+export type StatusFilter = 'all' | 'pending' | 'completed' | 'archived';
+
+export type SortOption = 'default' | 'recent' | 'alphabetical' | 'difficulty' | 'streak';
+
+export type ThemeMode = 'dark' | 'light';
+
+// ─── Branding (used in the header logo / identity) ───────────────────────────
+
+export interface BrandingColor {
   name: string;
-  phoneNumber: string; // with country code, e.g. "+91 98765 43210"
-  loggedInAt: string;  // ISO date string
+  role: string;
+  hex: string;
+  className: string;
 }
+
+// ─── Derived / Computed State ─────────────────────────────────────────────────
+
+export interface TaskStats {
+  total: number;
+  completed: number;
+  pending: number;
+  archived: number;
+  completionPercentage: number;
+  maxStreak: number;
+}
+
+export interface WeeklyDayLog {
+  dayLabel: string;
+  fullDate: string;
+  percentage: number;
+  completed: number;
+  total: number;
+  isToday: boolean;
+}
+
+// ─── Storage ─────────────────────────────────────────────────────────────────
+
+export const STORAGE_KEY = 'progresspulse_tasks_v1';
+export const THEME_KEY = 'progresspulse_theme_v1';

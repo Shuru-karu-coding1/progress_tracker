@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ProgressPulse — a premium daily habit tracker to build streaks, track consistency, and grow your discipline one day at a time." />
+    <title>ProgressPulse — Daily Habit Tracker</title>
+
+    <!--
+      Theme flash prevention:
+      Reads the persisted theme from localStorage SYNCHRONOUSLY, before React
+      hydrates, and sets data-theme on <html> so CSS custom properties resolve
+      to the correct palette immediately — no FOUC.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('progresspulse_theme_v1');
+          var theme = (stored === 'dark' || stored === 'light')
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          // localStorage unavailable (private browsing) — default to dark.
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-hRwke44p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BAB9Giv7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

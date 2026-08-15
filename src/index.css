@@ -1,80 +1,345 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+/* ─── Fonts ─────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Tailwind v4 ────────────────────────────────────────────────────────────── */
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* ─── Tailwind theme tokens ──────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-sans:    "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Custom Utilities & Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1); }
+/* ═══════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — DARK MODE (default) - CALM INTELLIGENCE
+═══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Background layers (Z-depth) ─────────────────────────────────────────── */
+  --bg-void:     hsl(222, 47%, 4%);      /* #050B14 — deepest canvas */
+  --bg-base:     hsl(222, 39%, 8%);      /* #0B121E — page background */
+  --bg-surface:  hsl(222, 35%, 12%);     /* #121A2A — Level 1 card surface */
+  --bg-elevated: hsl(222, 30%, 15%);     /* #1A2436 — Level 2 elevated card */
+  --bg-hero:     hsl(222, 36%, 10%);     /* #0E1726 — Level 3 hero surface */
+  --bg-glass:    hsla(222, 35%, 14%, 0.75); /* glassmorphism overlay */
+
+  /* ── Border ───────────────────────────────────────────────────────────────── */
+  --border-subtle:  hsla(220, 30%, 100%, 0.07);
+  --border-default: hsla(220, 30%, 100%, 0.12);
+  --border-strong:  hsla(220, 30%, 100%, 0.22);
+  --border-emerald: hsla(160, 84%, 39%, 0.30);
+  --border-gold:    hsla(38, 60%, 64%, 0.30);
+
+  /* ── Text ─────────────────────────────────────────────────────────────────── */
+  --text-primary:   hsl(210, 40%, 98%);  /* Platinum #F8FAFC */
+  --text-secondary: hsl(215, 20%, 68%);  /* #94A3B8 */
+  --text-muted:     hsl(215, 16%, 50%);  /* #64748B */
+  --text-ghost:     hsl(215, 14%, 38%);  /* #475569 */
+
+  /* ── Brand accents — Primary: Deep Emerald | Prestige: Champagne Gold ─────── */
+  --accent-emerald:       hsl(160, 84%, 39%);    /* #10B981 - Primary Action */
+  --accent-emerald-hover: hsl(160, 84%, 44%);
+  --accent-emerald-glow:  hsla(160, 84%, 39%, 0.20);
+
+  --brand-gold:      hsl(38, 60%, 64%);  /* #D4B26F - Streaks & Milestones */
+  --brand-gold-glow: hsla(38, 60%, 64%, 0.18);
+
+  --accent-violet:   hsl(263, 70%, 60%);  /* Optional ambient accent only */
+
+  /* ── Category semantic indicators ────────────────────────────────────────── */
+  --cat-mind:       #8B5CF6;  /* violet  */
+  --cat-body:       #EC4899;  /* rose    */
+  --cat-craft:      #06B6D4;  /* cyan    */
+  --cat-routine:    #10B981;  /* emerald */
+
+  /* ── Status ───────────────────────────────────────────────────────────────── */
+  --status-success:  hsl(160, 84%, 45%);
+  --status-warning:  hsl(43, 96%, 56%);
+  --status-error:    hsl(0, 84%, 60%);
+  --status-error-bg: hsla(0, 84%, 60%, 0.08);
+
+  /* ── Spacing (8pt grid) ───────────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Border radii ─────────────────────────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --radius-2xl:  30px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ──────────────────────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px hsla(222, 47%, 2%, 0.40);
+  --shadow-md:  0 4px 20px hsla(222, 47%, 2%, 0.50);
+  --shadow-lg:  0 12px 40px hsla(222, 47%, 2%, 0.65);
+  --shadow-emerald-glow: 0 0 32px hsla(160, 84%, 39%, 0.22);
+  --shadow-gold-glow:   0 0 24px hsla(38, 60%, 64%, 0.18);
+
+  /* ── Motion ───────────────────────────────────────────────────────────────── */
+  --duration-fast:   120ms;
+  --duration-normal: 180ms;
+  --duration-slow:   300ms;
+  --easing-out:  cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* ═══════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — LIGHT MODE (PREMIUM LIGHT REDESIGN)
+═══════════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-void:     #F1F5F9;                /* Cool off-white */
+  --bg-base:     #F5F7FA;                /* Warm ivory / cool-neutral canvas */
+  --bg-surface:  #FFFFFF;                /* Clean white card surface */
+  --bg-elevated: #FFFFFF;                /* Elevated white cards */
+  --bg-hero:     #FFFFFF;                /* Elevated white hero surface */
+  --bg-glass:    rgba(255, 255, 255, 0.88); /* Subtle crisp glass overlay */
+
+  --border-subtle:  #E2E8F0;             /* Soft neutral border */
+  --border-default: #CBD5E1;             /* Medium neutral border */
+  --border-strong:  #94A3B8;             /* Defined neutral border */
+  --border-emerald: rgba(16, 185, 129, 0.35);
+  --border-gold:    rgba(217, 119, 6, 0.35);
+
+  --text-primary:   #172033;             /* Deep navy / charcoal - High contrast */
+  --text-secondary: #475569;             /* Slate navy */
+  --text-muted:     #64748B;             /* Slate */
+  --text-ghost:     #94A3B8;             /* Light slate */
+
+  --shadow-sm:  0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md:  0 4px 16px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg:  0 20px 50px rgba(15, 23, 42, 0.07), 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* ═══════════════════════════════════════════════════════════════════════════════
+   BASE STYLES & SPATIAL BACKGROUND
+═══════════════════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.animate-slideUp {
-  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Custom scrollbar hiding helper */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ===== PWA & Mobile-First Enhancements ===== */
 html {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-text-size-adjust: 100%;
-  overscroll-behavior: none;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color var(--duration-slow) var(--easing-out),
+              color var(--duration-slow) var(--easing-out);
 }
 
 body {
-  overscroll-behavior: none;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
 }
 
-/* Safe area insets for notched phones (iPhone X+) */
-.safe-area-top { padding-top: env(safe-area-inset-top, 0px); }
-.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-.safe-area-left { padding-left: env(safe-area-inset-left, 0px); }
-.safe-area-right { padding-right: env(safe-area-inset-right, 0px); }
-
-/* Bottom nav safe area for PWA mode */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+/* Ambient spatial background glow effect */
+.spatial-ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 700px;
+  max-width: 1400px;
+  background: radial-gradient(circle at 50% -100px, hsla(160, 84%, 39%, 0.08), hsla(263, 70%, 60%, 0.04) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* Standalone PWA mode specific styles */
-@media all and (display-mode: standalone) {
-  body {
-    -webkit-user-select: none;
-    user-select: none;
+[data-theme="light"] .spatial-ambient-glow {
+  background: radial-gradient(circle at 50% -100px, hsla(160, 84%, 39%, 0.04), hsla(215, 70%, 60%, 0.02) 45%, transparent 70%);
+}
+
+/* Atmospheric floating ambient light orbs (CSS 3D layer) */
+.ambient-orb-1 {
+  position: fixed;
+  top: 10%;
+  left: 15%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsla(160, 84%, 39%, 0.06), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb1 7s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  position: fixed;
+  top: 35%;
+  right: 12%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, hsla(38, 60%, 64%, 0.04), transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb2 8s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .ambient-orb-1 {
+  background: radial-gradient(circle, hsla(160, 84%, 39%, 0.03), transparent 70%);
+}
+
+[data-theme="light"] .ambient-orb-2 {
+  background: radial-gradient(circle, hsla(38, 60%, 64%, 0.02), transparent 70%);
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(25px, -20px) scale(1.08); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-30px, 25px) scale(1.05); }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .ambient-orb-1, .ambient-orb-2 {
+    animation: none !important;
   }
-  input, textarea, [contenteditable] {
-    -webkit-user-select: text;
-    user-select: text;
-  }
 }
 
-/* Improved touch targets for mobile */
-@media (pointer: coarse) {
-  button, a, [role="button"] {
-    min-height: 44px;
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background-color: hsla(160, 84%, 39%, 0.30);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SURFACE MATERIAL SYSTEM (LEVEL 1, 2, 3)
+═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Level 1: Normal Task Surface */
+.surface-level-1 {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.surface-level-1:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+
+/* Level 2: Elevated Stat & Filter Card Surface */
+.surface-level-2 {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+}
+
+/* Level 3: Hero Progress Surface */
+.surface-hero {
+  background: linear-gradient(145deg, var(--bg-hero), hsla(222, 38%, 14%, 0.95));
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg), 0 0 60px hsla(160, 84%, 39%, 0.08);
+  position: relative;
+  overflow: hidden;
+  perspective: 800px;
+}
+
+[data-theme="light"] .surface-hero {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="light"] .surface-level-2 {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .surface-level-1 {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .surface-level-1:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY — MANROPE SYSTEM
+═══════════════════════════════════════════════════════════════════════════════ */
+
+.text-hero-number {
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.text-label {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.text-meta {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
